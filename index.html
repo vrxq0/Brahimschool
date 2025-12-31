@@ -1,0 +1,4976 @@
+<meta name='viewport' content='width=device-width, initial-scale=1' />
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>موقع مدرسة براهيم الإلكتروني</title>
+
+    <!-- ربط خطوط عربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- ربط Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ربط Animate.css للأنيميشن -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+         :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #57a6c7;
+            --accent-color: #ff9800;
+            --accent-color-2: #ff6b6b;
+            --accent-color-3: #4ecdc4;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --mobile-padding: 15px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Arabic', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a1929 0%, #0d2b3e 50%, #133955 100%);
+            color: var(--light-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+            position: relative;
+            overflow-y: auto;
+        }
+        /* تحسين التمرير على الهواتف */
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                justify-content: flex-start;
+                min-height: -webkit-fill-available;
+                overflow-y: scroll;
+                -webkit-overflow-scrolling: touch;
+            }
+            .container,
+            .dashboard-container,
+            .page-container {
+                min-height: auto;
+                overflow-y: visible;
+            }
+        }
+        /* إصلاح التمرير على iOS */
+        
+        .scrollable-content {
+            -webkit-overflow-scrolling: touch;
+            overflow-y: auto;
+        }
+        /* تأثير Matrix في الخلفية */
+        
+        #matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        /* تأثير الشفق القطبي */
+        
+        .aurora {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.3;
+            pointer-events: none;
+            background: linear-gradient(45deg, rgba(87, 166, 199, 0.15) 0%, rgba(26, 95, 122, 0.25) 25%, rgba(255, 107, 107, 0.15) 50%, rgba(78, 205, 196, 0.25) 75%);
+            background-size: 400% 400%;
+            animation: aurora-flow 20s ease infinite;
+        }
+        
+        @keyframes aurora-flow {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            z-index: 1;
+            min-height: auto;
+        }
+        /* رأس الموقع */
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.95) 0%, rgba(42, 128, 158, 0.95) 100%);
+            padding: 20px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            opacity: 0;
+            transform: translateY(-30px);
+            animation: slideDown 0.8s forwards 0.3s;
+            position: relative;
+            overflow: hidden;
+            gap: 15px;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient( to right, transparent 20%, rgba(255, 255, 255, 0.1) 50%, transparent 80%);
+            transform: rotate(30deg);
+            animation: shine 6s infinite linear;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) rotate(30deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(30deg);
+            }
+        }
+        
+        .school-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .school-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite alternate, rotate 20s infinite linear;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .school-logo::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color), var(--accent-color-2));
+            border-radius: 50%;
+            z-index: -1;
+            animation: logo-glow 3s infinite alternate;
+        }
+        
+        @keyframes logo-glow {
+            0% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            }
+            100% {
+                transform: scale(1.05);
+                box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            }
+        }
+        
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .school-name {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, white, #e3f2fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.3;
+        }
+        
+        .school-tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        /* قسم الترحيب والمعلومات */
+        
+        .welcome-section {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            box-shadow: var(--box-shadow);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideInLeft 0.8s forwards 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, var(--accent-color), var(--accent-color-2));
+            border-radius: 0 0 0 100px;
+            opacity: 0.1;
+        }
+        
+        .welcome-title {
+            color: var(--primary-color);
+            font-size: 32px;
+            margin-bottom: 20px;
+            border-right: 6px solid var(--accent-color);
+            padding-right: 20px;
+            position: relative;
+            line-height: 1.3;
+        }
+        
+        .welcome-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-color), transparent);
+        }
+        
+        .welcome-text {
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+        
+        .features-list {
+            list-style-type: none;
+            margin-top: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .features-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+            position: relative;
+            padding-right: 15px;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInFeatures 0.8s forwards;
+        }
+        
+        .features-list li:nth-child(1) {
+            animation-delay: 0.6s;
+        }
+        
+        .features-list li:nth-child(2) {
+            animation-delay: 0.7s;
+        }
+        
+        .features-list li:nth-child(3) {
+            animation-delay: 0.8s;
+        }
+        
+        .features-list li:nth-child(4) {
+            animation-delay: 0.9s;
+        }
+        
+        .features-list li:nth-child(5) {
+            animation-delay: 1.0s;
+        }
+        
+        @keyframes slideInFeatures {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .features-list li::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background-color: var(--success-color);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .features-list li:hover {
+            transform: translateX(10px);
+            padding-right: 25px;
+        }
+        
+        .features-list li:hover::before {
+            background-color: var(--accent-color);
+            transform: translateY(-50%) scale(1.5);
+        }
+        
+        .features-list li i {
+            color: var(--success-color);
+            font-size: 18px;
+            transition: var(--transition);
+        }
+        
+        .features-list li:hover i {
+            color: var(--accent-color);
+            transform: rotate(15deg) scale(1.2);
+        }
+        /* نموذج تسجيل الدخول */
+        
+        .login-section {
+            flex: 1;
+            min-width: 350px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            box-shadow: var(--box-shadow);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            opacity: 0;
+            transform: translateX(30px);
+            animation: slideInRight 0.8s forwards 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color-3));
+            border-radius: 100px 0 0 0;
+            opacity: 0.1;
+        }
+        
+        @keyframes slideDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .form-title {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .form-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-color), var(--accent-color-2));
+            border-radius: 2px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            padding-right: 10px;
+        }
+        
+        .form-label::before {
+            content: '*';
+            position: absolute;
+            right: 0;
+            top: 0;
+            color: var(--accent-color);
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 16px 50px 16px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #333;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(87, 166, 199, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+            font-size: 20px;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus+.input-icon {
+            color: var(--primary-color);
+            transform: translateY(-50%) scale(1.2);
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .checkbox-container input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+            transform: scale(1.2);
+        }
+        
+        .forgot-password {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 3px;
+        }
+        
+        .forgot-password::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        .forgot-password:hover {
+            color: var(--accent-color);
+        }
+        
+        .forgot-password:hover::after {
+            width: 100%;
+        }
+        /* قسم التحقق من الروبوت */
+        
+        .captcha-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .captcha-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-color-2));
+            border-radius: 0 0 0 60px;
+            opacity: 0.1;
+        }
+        
+        .captcha-title {
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .captcha-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .captcha-code {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            padding: 15px 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 24px;
+            letter-spacing: 8px;
+            border-radius: var(--border-radius);
+            font-weight: 900;
+            color: var(--dark-color);
+            user-select: none;
+            border: 3px dashed var(--primary-color);
+            min-width: 200px;
+            text-align: center;
+        }
+        
+        .captcha-refresh {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(87, 166, 199, 0.4);
+        }
+        
+        .captcha-refresh:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            transform: rotate(180deg) scale(1.1);
+            box-shadow: 0 6px 20px rgba(26, 95, 122, 0.5);
+        }
+        
+        .captcha-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            text-align: center;
+            font-size: 18px;
+            margin-top: 15px;
+            transition: var(--transition);
+        }
+        
+        .captcha-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.3);
+        }
+        /* أزرار العمل */
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 18px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-login {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 8px 25px rgba(26, 95, 122, 0.4);
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(26, 95, 122, 0.5);
+        }
+        
+        .btn-login:active {
+            transform: translateY(-2px);
+        }
+        
+        .btn-register {
+            background: linear-gradient(135deg, var(--light-color), #e9ecef);
+            color: var(--primary-color);
+            border: 3px solid var(--primary-color);
+        }
+        
+        .btn-register:hover {
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.1), rgba(87, 166, 199, 0.1));
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(26, 95, 122, 0.2);
+        }
+        
+        .btn-reset {
+            background: transparent;
+            color: var(--secondary-color);
+            border: 2px dashed var(--secondary-color);
+        }
+        
+        .btn-reset:hover {
+            background-color: rgba(87, 166, 199, 0.1);
+            transform: translateY(-5px);
+            border-style: solid;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        /* رسائل التغذية الراجعة */
+        
+        .message {
+            padding: 20px 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            display: none;
+            align-items: center;
+            gap: 15px;
+            animation: fadeIn 0.6s, bounceIn 0.8s;
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background-color: currentColor;
+            opacity: 0.5;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .message-success {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.15), rgba(40, 167, 69, 0.05));
+            color: var(--success-color);
+            border-color: rgba(40, 167, 69, 0.3);
+        }
+        
+        .message-error {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.15), rgba(220, 53, 69, 0.05));
+            color: var(--danger-color);
+            border-color: rgba(220, 53, 69, 0.3);
+        }
+        /* تذييل الصفحة */
+        
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 15px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            opacity: 0;
+            animation: fadeIn 1.5s forwards 1s;
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            background: rgba(26, 95, 122, 0.2);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: rgba(87, 166, 199, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            background: rgba(87, 166, 199, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(87, 166, 199, 0.3);
+        }
+        /* ======================== */
+        /* واجهات لوحة التحكم - التصميم الجديد */
+        /* ======================== */
+        
+        .dashboard-container {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+            min-height: auto;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.95) 0%, rgba(42, 128, 158, 0.95) 100%);
+            padding: 30px 40px;
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: avatar-pulse 3s infinite alternate;
+        }
+        
+        .user-avatar::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color-3));
+            border-radius: 50%;
+            z-index: -1;
+            animation: avatar-glow 2s infinite alternate;
+        }
+        
+        @keyframes avatar-pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes avatar-glow {
+            0% {
+                opacity: 0.5;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        
+        .user-details h2 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, white, #e3f2fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .user-details p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 30px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        /* محتوى لوحة التحكم - شبكة البطاقات */
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .dashboard-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            cursor: pointer;
+            border-right: 6px solid var(--accent-color);
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            border-color: var(--accent-color);
+        }
+        
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-color-2));
+            border-radius: 0 0 0 80px;
+            opacity: 0.1;
+        }
+        
+        .dashboard-card:nth-child(1) {
+            animation: slideUp 0.8s forwards 0.3s;
+            border-right-color: #FF6B6B;
+        }
+        
+        .dashboard-card:nth-child(2) {
+            animation: slideUp 0.8s forwards 0.5s;
+            border-right-color: #4ECDC4;
+        }
+        
+        .dashboard-card:nth-child(3) {
+            animation: slideUp 0.8s forwards 0.7s;
+            border-right-color: #FFD166;
+        }
+        
+        .dashboard-card:nth-child(4) {
+            animation: slideUp 0.8s forwards 0.9s;
+            border-right-color: #118AB2;
+        }
+        
+        .dashboard-card:nth-child(5) {
+            animation: slideUp 0.8s forwards 1.1s;
+            border-right-color: #073B4C;
+        }
+        
+        .dashboard-card:nth-child(6) {
+            animation: slideUp 0.8s forwards 1.3s;
+            border-right-color: #EF476F;
+        }
+        
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 26px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+        
+        .dashboard-card:hover .card-icon {
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-title {
+            color: var(--primary-color);
+            font-size: 24px;
+            font-weight: 800;
+            transition: var(--transition);
+        }
+        
+        .dashboard-card:hover .card-title {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+        
+        .card-content {
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        
+        .card-list {
+            list-style-type: none;
+            margin-top: 20px;
+        }
+        
+        .card-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            transition: var(--transition);
+        }
+        
+        .card-list li:hover {
+            transform: translateX(10px);
+            color: var(--primary-color);
+        }
+        
+        .card-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .card-badge {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-color-2));
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+        }
+        /* ملاحظة هامة - تصميم مشابه للصورة */
+        
+        .important-note {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.15), rgba(255, 152, 0, 0.05));
+            border-right: 5px solid var(--accent-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 25px;
+            color: #555;
+            font-size: 15px;
+            line-height: 1.7;
+            animation: pulse-glow 2s infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.2);
+            }
+            100% {
+                box-shadow: 0 0 0 10px rgba(255, 152, 0, 0);
+            }
+        }
+        
+        .important-note strong {
+            color: var(--accent-color);
+            font-size: 16px;
+        }
+        /* الصفحات الفرعية */
+        
+        .page-container {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s, transform 1s;
+            min-height: auto;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.95) 0%, rgba(42, 128, 158, 0.95) 100%);
+            padding: 30px 40px;
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .page-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, white, #e3f2fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+        }
+        
+        .page-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-color-2));
+            border-radius: 0 0 0 120px;
+            opacity: 0.1;
+        }
+        
+        .page-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .page-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 30px;
+            padding-right: 25px;
+            border-right: 6px solid var(--accent-color);
+            position: relative;
+            font-weight: 800;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-color), transparent);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 0;
+            border-bottom: 2px dashed rgba(0, 0, 0, 0.1);
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .info-item:hover {
+            transform: translateX(10px);
+            border-bottom-color: var(--accent-color);
+        }
+        
+        .info-label {
+            color: var(--dark-color);
+            font-weight: 700;
+            font-size: 17px;
+        }
+        
+        .info-value {
+            color: #555;
+            font-weight: 800;
+            font-size: 18px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .status-active {
+            color: var(--success-color);
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.15), rgba(40, 167, 69, 0.05));
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 700;
+            border: 2px solid rgba(40, 167, 69, 0.3);
+            animation: pulse 2s infinite alternate;
+        }
+        
+        .student-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: var(--border-radius);
+            border: 3px solid #e9ecef;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .student-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color-3));
+            border-radius: 0 0 0 60px;
+            opacity: 0.1;
+        }
+        
+        .student-item:hover {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            transform: translateX(-15px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent-color);
+        }
+        
+        .student-name {
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 22px;
+            transition: var(--transition);
+        }
+        
+        .student-item:hover .student-name {
+            color: var(--accent-color);
+            transform: translateX(10px);
+        }
+        
+        .student-id {
+            color: #666;
+            font-family: 'Courier New', monospace;
+            font-size: 20px;
+            background-color: #f1f3f4;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        
+        .student-item:hover .student-id {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: translateX(-10px);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        /* نتائج الطالب */
+        
+        .grades-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .grade-box {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            border: 3px solid #e9ecef;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .grade-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-color-2));
+            border-radius: 0 0 0 50px;
+            opacity: 0.1;
+        }
+        
+        .grade-box:hover {
+            transform: translateY(-12px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent-color);
+        }
+        
+        .grade-label {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        
+        .grade-box:hover .grade-label {
+            color: var(--primary-color);
+        }
+        
+        .grade-value {
+            color: var(--primary-color);
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: var(--transition);
+        }
+        
+        .grade-box:hover .grade-value {
+            transform: scale(1.1);
+        }
+        
+        .grade-value.empty {
+            color: #aaa;
+            font-size: 24px;
+            font-weight: 700;
+            -webkit-text-fill-color: #aaa;
+            background: none;
+        }
+        /* جدول النقاط للمواد الجديدة */
+        
+        .special-grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .special-grades-table th,
+        .special-grades-table td {
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .special-grades-table th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: 800;
+            font-size: 16px;
+            border-bottom: none;
+        }
+        
+        .special-grades-table tr:hover {
+            background-color: rgba(87, 166, 199, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .special-grades-table td:first-child {
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: right;
+        }
+        
+        .special-grades-table td {
+            color: #555;
+            font-weight: 600;
+        }
+        /* أيقونات خاصة للمواد الجديدة */
+        
+        .subject-icon {
+            display: inline-block;
+            margin-left: 10px;
+            font-size: 20px;
+            animation: icon-bounce 2s infinite;
+        }
+        
+        @keyframes icon-bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .food-icon {
+            color: #FF6B6B;
+        }
+        
+        .sleep-icon {
+            color: #4ECDC4;
+        }
+        
+        .intelligence-icon {
+            color: #FFD166;
+        }
+        
+        .learning-icon {
+            color: #118AB2;
+        }
+        
+        .happiness-icon {
+            color: #EF476F;
+        }
+        /* تحميل الشعار */
+        
+        .logo-placeholder {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        /* رسالة ترحيب في لوحة التحكم */
+        
+        .welcome-message {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: var(--box-shadow);
+            border-right: 6px solid var(--accent-color);
+            animation: bounceIn 1s;
+        }
+        
+        .welcome-message h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 24px;
+            font-weight: 800;
+        }
+        
+        .welcome-message p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        /* تأثيرات خاصة للمعدلات */
+        
+        .grade-value.special {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .grade-value.special::after {
+            content: '🌟';
+            position: absolute;
+            top: -10px;
+            right: -25px;
+            font-size: 24px;
+            animation: star-spin 3s infinite linear;
+        }
+        
+        @keyframes star-spin {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.2);
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+        /* رسالة تهنئة خاصة */
+        
+        .congrats-message {
+            background: linear-gradient(135deg, rgba(255, 215, 102, 0.2) 0%, rgba(255, 107, 107, 0.2) 50%, rgba(78, 205, 196, 0.2) 100%);
+            border: 3px solid var(--accent-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            animation: rainbow-border 3s infinite linear;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes rainbow-border {
+            0% {
+                border-color: #FF6B6B;
+            }
+            25% {
+                border-color: #FFD166;
+            }
+            50% {
+                border-color: #4ECDC4;
+            }
+            75% {
+                border-color: #118AB2;
+            }
+            100% {
+                border-color: #FF6B6B;
+            }
+        }
+        
+        .congrats-message h4 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .congrats-message p {
+            color: #555;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        /* رسالة محفزة */
+        
+        .motivational-message {
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.1) 0%, rgba(87, 166, 199, 0.1) 100%);
+            border-right: 5px solid var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 25px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .motivational-message::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 80px;
+            color: rgba(87, 166, 199, 0.2);
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .motivational-message p {
+            color: var(--dark-color);
+            font-size: 18px;
+            font-weight: 600;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        /* شارات خاصة */
+        
+        .special-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD166, #FF6B6B);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 14px;
+            margin-left: 10px;
+            animation: badge-pulse 2s infinite alternate;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        @keyframes badge-pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.1);
+            }
+        }
+        /* بطاقات المواد الجديدة */
+        
+        .subject-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .subject-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            border: 3px solid #e9ecef;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .subject-card.food {
+            border-color: #FF6B6B;
+        }
+        
+        .subject-card.sleep {
+            border-color: #4ECDC4;
+        }
+        
+        .subject-card.intelligence {
+            border-color: #FFD166;
+        }
+        
+        .subject-card.learning {
+            border-color: #118AB2;
+        }
+        
+        .subject-card.happiness {
+            border-color: #EF476F;
+        }
+        
+        .subject-icon-large {
+            font-size: 40px;
+            margin-bottom: 15px;
+            animation: icon-bounce 2s infinite;
+        }
+        
+        .subject-name {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .subject-grade {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+        /* رسالة خاصة للمواد الجديدة */
+        
+        .fun-message {
+            background: linear-gradient(135deg, rgba(255, 215, 102, 0.15) 0%, rgba(78, 205, 196, 0.15) 50%, rgba(255, 107, 107, 0.15) 100%);
+            border: 2px dashed var(--accent-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .fun-message p {
+            color: var(--dark-color);
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        /* زر تحميل المعدل الجديد */
+        
+        .download-grade-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+            border-radius: var(--border-radius);
+            border: 2px solid var(--accent-color);
+            display: none;
+        }
+        
+        .download-grade-section .grade-value {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .download-grade-section p {
+            color: var(--dark-color);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .download-grade-section .grade-details {
+            color: #666;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        /* ========================================== */
+        /* معرض الصور التذكارية - التصميم الجديد */
+        /* ========================================== */
+        
+        .gallery-container {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s, transform 1s;
+            min-height: auto;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 3px solid transparent;
+            animation: galleryItemAppear 0.8s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .gallery-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        
+        .gallery-item:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .gallery-item:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+        
+        .gallery-item:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+        
+        .gallery-item:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+        
+        .gallery-item:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+        
+        .gallery-item:nth-child(7) {
+            animation-delay: 0.7s;
+        }
+        
+        .gallery-item:nth-child(8) {
+            animation-delay: 0.8s;
+        }
+        
+        .gallery-item:nth-child(9) {
+            animation-delay: 0.9s;
+        }
+        
+        @keyframes galleryItemAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-color);
+            z-index: 10;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.15);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+            color: white;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .gallery-date {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        /* تأثيرات الورد المتطاير */
+        
+        .flower {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            animation: flowerFall linear forwards;
+        }
+        
+        @keyframes flowerFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* Lightbox للصور */
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lightbox-prev {
+            right: 20px;
+        }
+        
+        .lightbox-next {
+            left: 20px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .lightbox-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 18px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        /* ========================================== */
+        /* معرض الفيديوهات الطريفة - التصميم المحسن الجديد */
+        /* ========================================== */
+        
+        .videos-container {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s, transform 1s;
+            min-height: auto;
+        }
+        /* تحسينات واجهة الفيديوهات الطريفة - التصميم الجديد */
+        
+        .videos-header-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 10px 30px rgba(255, 152, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .videos-header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent-color), transparent);
+            border-radius: 0 0 0 100px;
+            opacity: 0.1;
+        }
+        
+        .videos-main-title {
+            color: var(--primary-color);
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .videos-main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-color), var(--accent-color-2));
+            border-radius: 2px;
+        }
+        
+        .videos-subtitle {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        /* تحسين شبكة الفيديوهات */
+        
+        .videos-grid-enhanced {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .video-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            border: 2px solid transparent;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            border-color: var(--accent-color);
+        }
+        
+        .video-card-header {
+            padding: 20px 20px 10px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+        
+        .video-card-title {
+            color: var(--primary-color);
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .video-card-subtitle {
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .video-card-body {
+            padding: 15px 20px;
+            flex-grow: 1;
+        }
+        
+        .video-card-description {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .video-card-footer {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-top: 2px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .video-duration-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(26, 95, 122, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .video-play-button-card {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-color-2));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+        }
+        
+        .video-play-button-card:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 152, 0, 0.6);
+        }
+        /* تحسينات الفلتر والظلال */
+        
+        .video-glow-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 152, 0, 0.1), transparent);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .video-card:hover .video-glow-effect {
+            opacity: 1;
+        }
+        /* قسم المميزات */
+        
+        .videos-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .feature-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8));
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            border: 2px solid rgba(255, 152, 0, 0.2);
+            transition: var(--transition);
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 30px rgba(255, 152, 0, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 36px;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .feature-title {
+            color: var(--primary-color);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .feature-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        /* تأثيرات النجمة */
+        
+        .star-rating {
+            display: flex;
+            gap: 5px;
+            margin: 15px 0;
+            justify-content: center;
+        }
+        
+        .star {
+            color: #FFD166;
+            font-size: 18px;
+        }
+        /* رسالة خاصة */
+        
+        .special-video-message {
+            background: linear-gradient(135deg, rgba(255, 215, 102, 0.2), rgba(78, 205, 196, 0.2));
+            border: 2px dashed var(--accent-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .special-video-message::before {
+            content: '🎬';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 50px;
+            opacity: 0.1;
+        }
+        
+        .special-video-message h4 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .special-video-message p {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+        /* زر المشاهدة الجماعية */
+        
+        .watch-all-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 30px auto;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 18px 30px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(26, 95, 122, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .watch-all-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(26, 95, 122, 0.4);
+        }
+        
+        .watch-all-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .watch-all-btn:hover::before {
+            left: 100%;
+        }
+        /* عدادات المشاهدة */
+        
+        .views-counter {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .counter-item {
+            text-align: center;
+        }
+        
+        .counter-value {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--primary-color);
+            display: block;
+            line-height: 1;
+        }
+        
+        .counter-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        /* تأثيرات الطوفان */
+        
+        .flood-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.3) 0%, rgba(87, 166, 199, 0.4) 25%, rgba(255, 152, 0, 0.3) 50%, rgba(255, 107, 107, 0.4) 75%, rgba(78, 205, 196, 0.3) 100%);
+            animation: floodFlow 15s ease infinite;
+            background-size: 400% 400%;
+        }
+        
+        @keyframes floodFlow {
+            0% {
+                background-position: 0% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            100% {
+                background-position: 0% 0%;
+            }
+        }
+        /* تأثيرات الورود المتطايرة للفيديوهات */
+        
+        .video-flower {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            animation: videoFlowerFall linear forwards;
+        }
+        
+        @keyframes videoFlowerFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg) scale(0.5);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+        /* مشغل الفيديو */
+        
+        .video-player {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10001;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            backdrop-filter: blur(20px);
+        }
+        
+        .video-player.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .video-player-content {
+            width: 90%;
+            max-width: 1000px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+            transform: scale(0.8);
+            transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        
+        .video-player.active .video-player-content {
+            transform: scale(1);
+        }
+        
+        .video-player-video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: var(--border-radius);
+        }
+        
+        .video-player-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .video-player-content:hover .video-player-controls {
+            opacity: 1;
+        }
+        
+        .video-player-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .video-player-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg) scale(1.1);
+        }
+        
+        .video-player-title {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            padding: 0 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        /* تحسينات استجابة متقدمة للأجهزة المختلفة */
+        
+        @media (max-width: 1024px) {
+            .gallery-grid,
+            .videos-grid-enhanced {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid,
+            .videos-grid-enhanced {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            .lightbox-nav,
+            .video-play-button-card {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            .lightbox-close,
+            .video-player-close {
+                width: 40px;
+                height: 40px;
+                font-size: 24px;
+            }
+            .videos-grid-enhanced {
+                grid-template-columns: 1fr;
+            }
+            .videos-main-title {
+                font-size: 26px;
+            }
+            .videos-subtitle {
+                font-size: 16px;
+            }
+            .video-card-title {
+                font-size: 20px;
+            }
+            .videos-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .videos-grid-enhanced {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .videos-header-section {
+                padding: 20px;
+            }
+            .video-card-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            .video-duration-badge {
+                align-self: flex-start;
+            }
+            .video-play-button-card {
+                align-self: flex-end;
+            }
+            .lightbox-nav,
+            .video-play-button-card {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            .lightbox-prev {
+                right: 10px;
+            }
+            .lightbox-next {
+                left: 10px;
+            }
+            .lightbox-close,
+            .video-player-close {
+                width: 35px;
+                height: 35px;
+                font-size: 20px;
+                top: 10px;
+                right: 10px;
+            }
+        }
+        /* للأجهزة المحمولة الصغيرة جداً (أقل من 480px) */
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+                justify-content: flex-start;
+                min-height: auto;
+            }
+            .container,
+            .dashboard-container,
+            .page-container,
+            .gallery-container,
+            .videos-container {
+                width: 100%;
+                margin: 0;
+            }
+            .header,
+            .dashboard-header,
+            .page-header {
+                padding: 15px;
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .school-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .school-logo {
+                width: 70px;
+                height: 70px;
+                font-size: 24px;
+            }
+            .school-name {
+                font-size: 20px;
+            }
+            .school-tagline {
+                font-size: 14px;
+            }
+            .main-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .welcome-section,
+            .login-section {
+                padding: 20px;
+                min-width: 100%;
+            }
+            .welcome-title {
+                font-size: 24px;
+                padding-right: 15px;
+            }
+            .form-title {
+                font-size: 22px;
+            }
+            .form-group {
+                margin-bottom: 20px;
+            }
+            .form-input {
+                padding: 14px 45px 14px 14px;
+                font-size: 16px;
+            }
+            .captcha-section {
+                padding: 15px;
+            }
+            .captcha-code {
+                font-size: 20px;
+                letter-spacing: 5px;
+                min-width: 150px;
+                padding: 12px 20px;
+            }
+            .btn {
+                padding: 16px;
+                font-size: 16px;
+                min-height: 50px;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .dashboard-card {
+                padding: 20px;
+            }
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .card-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+            }
+            .card-title {
+                font-size: 20px;
+            }
+            .page-content {
+                padding: 20px;
+            }
+            .section-title {
+                font-size: 22px;
+                padding-right: 15px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .info-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+                padding: 12px 0;
+            }
+            .student-list {
+                gap: 15px;
+            }
+            .student-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                padding: 20px;
+            }
+            .student-name {
+                font-size: 20px;
+            }
+            .student-id {
+                font-size: 18px;
+                padding: 8px 15px;
+            }
+            .nav-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .nav-btn,
+            .logout-btn {
+                width: 100%;
+                justify-content: center;
+                min-height: 50px;
+            }
+            .grades-summary {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .grade-box {
+                padding: 25px;
+            }
+            .grade-value {
+                font-size: 40px;
+            }
+        }
+        /* للأجهزة المحمولة المتوسطة (من 481px إلى 767px) */
+        
+        @media (min-width: 481px) and (max-width: 767px) {
+            .header,
+            .dashboard-header,
+            .page-header {
+                padding: 20px;
+            }
+            .school-name {
+                font-size: 22px;
+            }
+            .welcome-section,
+            .login-section {
+                padding: 25px;
+            }
+            .welcome-title,
+            .form-title {
+                font-size: 26px;
+            }
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .grades-summary {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .videos-grid-enhanced {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+        /* للأجهزة اللوحية (من 768px إلى 1024px) */
+        
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .container,
+            .dashboard-container,
+            .page-container,
+            .gallery-container,
+            .videos-container {
+                max-width: 95%;
+            }
+            .header,
+            .dashboard-header,
+            .page-header {
+                padding: 25px;
+            }
+            .main-content {
+                gap: 30px;
+            }
+            .welcome-section,
+            .login-section {
+                padding: 30px;
+            }
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            .grades-summary {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            .videos-grid-enhanced {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+        }
+        /* تحسينات للوضع الداكن على الأجهزة المحمولة */
+        
+        @media (prefers-color-scheme: dark) and (max-width: 768px) {
+            .welcome-section,
+            .login-section,
+            .dashboard-card,
+            .page-content,
+            .student-item,
+            .grade-box,
+            .subject-card,
+            .welcome-message,
+            .video-card,
+            .feature-box,
+            .special-video-message {
+                background: linear-gradient(135deg, rgba(40, 40, 40, 0.95), rgba(50, 50, 50, 0.95));
+                color: #f0f0f0;
+            }
+            .welcome-text,
+            .card-content,
+            .motivational-message p,
+            .fun-message p,
+            .congrats-message p,
+            .video-card-description,
+            .feature-description,
+            .special-video-message p {
+                color: #ddd;
+            }
+            .welcome-title,
+            .form-title,
+            .card-title,
+            .section-title,
+            .student-name,
+            .grade-label,
+            .subject-name,
+            .video-card-title,
+            .feature-title {
+                color: var(--secondary-color);
+            }
+            .info-label {
+                color: #ccc;
+            }
+        }
+        /* تحسينات للأجهزة التي تدعم اللمس */
+        
+        @media (hover: none) {
+            .dashboard-card:hover,
+            .student-item:hover,
+            .grade-box:hover,
+            .subject-card:hover,
+            .btn:hover,
+            .nav-btn:hover,
+            .logout-btn:hover,
+            .video-card:hover,
+            .feature-box:hover,
+            .watch-all-btn:hover {
+                transform: none;
+            }
+            .dashboard-card:active,
+            .student-item:active,
+            .video-card:active,
+            .feature-box:active {
+                transform: scale(0.98);
+            }
+            .btn:active,
+            .nav-btn:active,
+            .logout-btn:active,
+            .watch-all-btn:active {
+                transform: scale(0.95);
+            }
+            .features-list li:hover {
+                transform: none;
+                padding-right: 15px;
+            }
+            .gallery-item:hover,
+            .video-item:hover {
+                transform: none;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+            .gallery-item:active,
+            .video-item:active {
+                transform: scale(0.98);
+            }
+        }
+        /* تحسينات للأداء */
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        /* تحسين إمكانية الوصول */
+        
+        @media (prefers-reduced-transparency: reduce) {
+            .header,
+            .dashboard-header,
+            .page-header,
+            .welcome-section,
+            .login-section,
+            .dashboard-card,
+            .page-content,
+            .footer,
+            .video-card,
+            .feature-box,
+            .special-video-message {
+                backdrop-filter: none;
+                background: var(--primary-color);
+            }
+        }
+        /* تحسينات للتحكم باللمس على iOS */
+        
+        @supports (-webkit-touch-callout: none) {
+            body {
+                min-height: -webkit-fill-available;
+            }
+            .btn,
+            .form-input,
+            .captcha-input,
+            .video-play-button-card,
+            .watch-all-btn {
+                cursor: pointer;
+            }
+        }
+        /* تحسينات ل Safari */
+        
+        @supports (-webkit-backdrop-filter: blur(20px)) {
+            .header,
+            .dashboard-header,
+            .page-header,
+            .welcome-section,
+            .login-section,
+            .dashboard-card,
+            .page-content,
+            .footer,
+            .video-card,
+            .feature-box,
+            .special-video-message {
+                -webkit-backdrop-filter: blur(20px);
+            }
+        }
+        /* تحسينات التمرير الناعم */
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        /* إصلاح التمرير على Android */
+        
+        @media (hover: none) and (pointer: coarse) {
+            body {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .container,
+            .dashboard-container,
+            .page-container,
+            .gallery-container,
+            .videos-container {
+                overflow-y: visible;
+            }
+        }
+    </style>
+</head>
+
+<body class="smooth-scroll">
+    <!-- تأثير الشفق القطبي -->
+    <div class="aurora"></div>
+
+    <!-- تأثير Matrix في الخلفية -->
+    <canvas id="matrix-bg"></canvas>
+
+    <!-- واجهة تسجيل الدخول (الواجهة الأولى) -->
+    <div class="container" id="loginContainer">
+        <!-- رأس الموقع -->
+        <header class="header">
+            <div class="school-info">
+                <div class="school-logo">
+                    BS
+                </div>
+                <div>
+                    <h1 class="school-name">مدرسة براهيم - Brahim School</h1>
+                    <p class="school-tagline">منصة نتائج الطلاب الإلكترونية</p>
+                </div>
+            </div>
+            <div>
+                <p><i class="fas fa-calendar-alt"></i> اليوم: <span id="current-date">السبت 15 مارس 2025</span></p>
+                <p><i class="fas fa-clock"></i> التوقيت: <span id="current-time">10:30 صباحاً</span></p>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- قسم الترحيب والمعلومات -->
+            <section class="welcome-section">
+                <h2 class="welcome-title">مرحباً بكم في المنصة الإلكترونية</h2>
+                <p class="welcome-text">
+                    تقدم منصة مدرسة براهيم الإلكترونية خدمة الاستعلام عن النتائج بشكل فوري وآمن. يمكن للطلاب وأولياء الأمور الوصول إلى النتائج في أي وقت ومن أي مكان بعد التسجيل في النظام.
+                </p>
+
+                <h3 style="color: var(--primary-color); margin-bottom: 15px; margin-top: 30px;">مميزات المنصة:</h3>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> عرض النتائج فور اعتمادها من الإدارة</li>
+                    <li><i class="fas fa-check-circle"></i> إشعارات فورية عند نشر النتائج الجديدة</li>
+                    <li><i class="fas fa-check-circle"></i> إمكانية مقارنة النتائج مع الفصول السابقة</li>
+                    <li><i class="fas fa-check-circle"></i> واجهة سهلة الاستخدام على جميع الأجهزة</li>
+                    <li><i class="fas fa-check-circle"></i> دعم فني متواصل على مدار الساعة</li>
+                </ul>
+
+                <div style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #f0f7fa, #e3f2fd); border-radius: var(--border-radius); border-right: 5px solid var(--accent-color);">
+                    <p style="color: var(--dark-color); margin-bottom: 10px; font-weight: 700;"><i class="fas fa-info-circle"></i> <strong>معلومة هامة:</strong></p>
+                    <p style="color: #555; font-size: 15px; line-height: 1.7;">لأول مرة تسجيل؟ اضغط على زر "تسجيل جديد" لإنشاء حساب جديد. تحتاج إلى بريد إلكتروني نشط ورقم هاتف للتحقق.</p>
+                </div>
+            </section>
+
+            <!-- قسم تسجيل الدخول -->
+            <section class="login-section">
+                <h2 class="form-title">تسجيل الدخول إلى المنصة</h2>
+
+                <!-- رسائل التغذية الراجعة -->
+                <div id="successMessage" class="message message-success">
+                    <i class="fas fa-check-circle"></i>
+                    <span>تم تسجيل الدخول بنجاح! جاري التوجيه إلى لوحة التحكم...</span>
+                </div>
+
+                <div id="errorMessage" class="message message-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>خطأ في البريد الإلكتروني أو كلمة المرور. الرجاء المحاولة مرة أخرى.</span>
+                </div>
+
+                <!-- نموذج تسجيل الدخول -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email" class="form-label">البريد الإلكتروني</label>
+                        <div class="input-with-icon">
+                            <input type="email" id="email" class="form-input" placeholder="example@brahim-school.edu.dz" required>
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">كلمة المرور</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="password" class="form-input" placeholder="أدخل كلمة المرور" required>
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">تذكرني</label>
+                        </div>
+                        <a href="#" class="forgot-password" id="forgotPasswordLink">نسيت كلمة المرور؟</a>
+                    </div>
+
+                    <!-- قسم التحقق من الروبوت -->
+                    <div class="captcha-section">
+                        <p class="captcha-title">أنا لست برنامج روبوت</p>
+                        <div class="captcha-box">
+                            <div class="captcha-code" id="captchaText">vrx.q0</div>
+                            <button type="button" class="captcha-refresh" id="refreshCaptcha">
+                                <i class="fas fa-redo-alt"></i>
+                            </button>
+                        </div>
+                        <input type="text" class="captcha-input" id="captchaInput" placeholder="أدخل الرمز أعلاه" required>
+                        <p style="font-size: 13px; color: #777; margin-top: 10px;">يتم استخدام هذه الخدمة لحماية الموقع من البرامج التلقائية.</p>
+                    </div>
+
+                    <!-- أزرار العمل -->
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-login" id="loginBtn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            تسجيل الدخول
+                        </button>
+
+                        <button type="button" class="btn btn-register" id="registerBtn">
+                            <i class="fas fa-user-plus"></i>
+                            تسجيل جديد
+                        </button>
+
+                        <button type="button" class="btn btn-reset" id="resetPasswordBtn">
+                            <i class="fas fa-key"></i>
+                            إستعادة كلمة المرور
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+        <!-- تذييل الصفحة -->
+        <footer class="footer">
+            <p>جميع الحقوق محفوظة © 2025 مدرسة براهيم - Brahim School</p>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-question-circle"></i> المساعدة والدعم</a>
+                <a href="#"><i class="fas fa-shield-alt"></i> سياسة الخصوصية</a>
+                <a href="#"><i class="fas fa-file-contract"></i> الشروط والأحكام</a>
+                <a href="#"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+            </div>
+            <p class="logo-placeholder">شعار المدرسة سيظهر هنا بعد رفعه من قبل الإدارة</p>
+        </footer>
+    </div>
+
+    <!-- ======================================== -->
+    <!-- لوحة التحكم الرئيسية (الواجهة الثانية) -->
+    <!-- ======================================== -->
+
+    <!-- لوحة التحكم الرئيسية -->
+    <div class="dashboard-container" id="dashboardContainer">
+        <!-- رأس لوحة التحكم -->
+        <header class="dashboard-header">
+            <div class="user-info">
+                <div class="user-avatar">
+                    ع
+                </div>
+                <div class="user-details">
+                    <h2>عيطر هاجر</h2>
+                    <p>وليّ أمر طالب</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="homeBtn">
+                    <i class="fas fa-home"></i> الرئيسية
+                </button>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </header>
+
+        <!-- رسالة ترحيب -->
+        <div class="welcome-message">
+            <h3><i class="fas fa-hand-wave"></i> أهلاً بعودتك، عيطر هاجر!</h3>
+            <p>يمكنك الآن الوصول إلى جميع الخدمات الإلكترونية لمتابعة مسيرة أبنائك التعليمية. استعرض البطاقات أدناه للانتقال إلى الخدمة المطلوبة.</p>
+        </div>
+
+        <!-- محتوى لوحة التحكم - شبكة البطاقات -->
+        <main class="dashboard-grid">
+            <!-- بطاقة نتائج أبنائي -->
+            <div class="dashboard-card" id="childrenResultsCard">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="card-title">نتائج أبنائي</h3>
+                </div>
+                <div class="card-content">
+                    <p>كشوف نقاط أبنائي</p>
+                    <div class="important-note">
+                        <p><strong>ملاحظة هامة:</strong> لا يتم استظهار نتائج التلاميذ الذين لم يتم تفعيلهم من طرف مدير المؤسسة التي يدرسون بها</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة أبنائي المتمدرسين -->
+            <div class="dashboard-card" id="myChildrenCard">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="card-title">أبنائي المتمدرسين</h3>
+                </div>
+                <div class="card-content">
+                    <p>قائمة أبنائي المسجلين في المؤسسة التعليمية</p>
+                </div>
+            </div>
+
+            <!-- بطاقة تسجيل الأطفال -->
+            <div class="dashboard-card" id="childrenRegistrationCard">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3 class="card-title">تسجيل الأطفال</h3>
+                </div>
+                <div class="card-content">
+                    <p>تسجيلات الأطفال، تحضيري أولى ابتدائي تسجيل إستئنافي</p>
+                </div>
+            </div>
+
+            <!-- بطاقة صور تذكارية -->
+            <div class="dashboard-card" id="memoryPicturesCard">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3 class="card-title">صور تذكارية</h3>
+                </div>
+                <div class="card-content">
+                    <p>معرض الصور التذكارية للأبناء</p>
+                </div>
+            </div>
+
+            <!-- بطاقة غيابات أبنائي -->
+            <div class="dashboard-card" id="childrenAbsencesCard">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-times"></i>
+                    </div>
+                    <h3 class="card-title">غيابات أبنائي</h3>
+                </div>
+                <div class="card-content">
+                    <p>متابعة الغيابات اليومية</p>
+                </div>
+            </div>
+
+            <!-- بطاقة فيديوهات طريفة -->
+            <div class="dashboard-card" id="funnyVideosCard">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="card-title">فيديوهات طريفة</h3>
+                </div>
+                <div class="card-content">
+                    <p>مقاطع فيديو طريفة ومسلية للأبناء</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- تذييل لوحة التحكم -->
+        <footer class="footer">
+            <p>جميع الحقوق محفوظة © 2025 مدرسة براهيم - Brahim School</p>
+            <p>هذه المنصة مصممة خصيصاً لأولياء الأمور لمتابعة مسيرة أبنائهم التعليمية</p>
+        </footer>
+    </div>
+
+    <!-- صفحة قائمة الأبناء -->
+    <div class="page-container" id="childrenListPage">
+        <header class="page-header">
+            <div class="user-info">
+                <div class="user-avatar">
+                    ع
+                </div>
+                <div>
+                    <h2 class="page-title"><i class="fas fa-users"></i> أبنائي المتمدرسين</h2>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 16px;">عيطر هاجر</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="backFromChildrenListBtn">
+                    <i class="fas fa-arrow-right"></i> العودة
+                </button>
+                <button class="logout-btn" id="logoutFromChildrenListBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="page-section">
+                <h3 class="section-title">تسجيل جديد</h3>
+                <div class="student-list">
+                    <div class="student-item" data-student-id="1000816110365100" data-student-name="يسرى مياز">
+                        <div>
+                            <div class="student-name">يسرى مياز <span class="special-badge">الصف الأول تمهيدي</span></div>
+                            <div style="color: #666; font-size: 16px; margin-top: 8px;">
+                                <i class="fas fa-graduation-cap"></i> الصف الأول تمهيدي - القسم أ
+                            </div>
+                        </div>
+                        <div class="student-id">1000816110365100</div>
+                    </div>
+                    <div class="student-item" data-student-id="1000816110405200" data-student-name="عبد الله مياز">
+                        <div>
+                            <div class="student-name">عبد الله مياز <span class="special-badge">الصف الأول صلوحي</span></div>
+                            <div style="color: #666; font-size: 16px; margin-top: 8px;">
+                                <i class="fas fa-graduation-cap"></i> الصف الأول صلوحي - القسم 2
+                            </div>
+                        </div>
+                        <div class="student-id">1000816110405200</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- رسالة تهنئة -->
+            <div class="congrats-message">
+                <h4><i class="fas fa-trophy"></i> مبروك لكم!</h4>
+                <p>أبناؤكم يبذلون جهداً ممتازاً. استمروا في دعمهم وتشجيعهم للوصول إلى أقصى إمكاناتهم!</p>
+            </div>
+
+            <!-- رسالة محفزة -->
+            <div class="motivational-message">
+                <p>كل خطوة صغيرة تقود إلى نجاح كبير. كن فخوراً بكل تقدم يحققه أبناؤك، فالمسيرة التعليمية رحلة مليئة بالإنجازات الجميلة!</p>
+            </div>
+
+            <div class="important-note">
+                <p><strong>ملاحظة هامة:</strong> لا يتم استظهار نتائج التلاميذ الذين لم يتم تفعيلهم من طرف مدير المؤسسة التي يدرسون بها.</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>جميع الحقوق محفوظة © 2025 وزارة التربية الوطنية - مدرسة براهيم</p>
+        </footer>
+    </div>
+
+    <!-- صفحة نتائج التلميذ -->
+    <div class="page-container" id="studentResultsPage">
+        <header class="page-header">
+            <div class="user-info">
+                <div class="user-avatar">
+                    ع
+                </div>
+                <div>
+                    <h2 class="page-title"><i class="fas fa-chart-line"></i> نتائج أبنائي</h2>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 16px;">عيطر هاجر</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="backFromResultsBtn">
+                    <i class="fas fa-arrow-right"></i> العودة
+                </button>
+                <button class="logout-btn" id="logoutFromResultsBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="page-section">
+                <h3 class="section-title">معلومات التلميذ</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">رقم التعريف المدرسي:</span>
+                        <span class="info-value" id="studentId">1000816110365100</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">التلميذ:</span>
+                        <span class="info-value" id="studentName">يسرى مياز</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">الحالة:</span>
+                        <span class="status-active">مفعل</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">المؤسسة:</span>
+                        <span class="info-value">مدرسة براهيم الابتدائية</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-section">
+                <h3 class="section-title">معلومات التمدرس</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">المؤسسة:</span>
+                        <span class="info-value" id="schoolInfo">مدرسة براهيم الابتدائية - الفرع الرئيسي</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">القسم التربوي:</span>
+                        <span class="info-value" id="classInfo">الصف الأول تمهيدي</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">القسم:</span>
+                        <span class="info-value" id="sectionInfo">القسم أ</span>
+                    </div>
+                </div>
+
+                <!-- رسالة خاصة للمعدل -->
+                <div class="congrats-message" id="congratsMessage">
+                    <h4><i class="fas fa-star"></i> إنجاز رائع!</h4>
+                    <p id="motivationalText">ابنتكم تبذل جهداً ممتازاً في رحلتها التعليمية الأولى. استمروا في تشجيعها!</p>
+                </div>
+
+                <div class="grades-summary">
+                    <div class="grade-box">
+                        <div class="grade-label">معدل الفصل الأول</div>
+                        <div class="grade-value special" id="firstTermGrade">9.85</div>
+                    </div>
+                    <div class="grade-box">
+                        <div class="grade-label">معدل الفصل الثاني</div>
+                        <div class="grade-value empty">غير متوفر</div>
+                    </div>
+                    <div class="grade-box">
+                        <div class="grade-label">معدل الفصل الثالث</div>
+                        <div class="grade-value empty">غير متوفر</div>
+                    </div>
+                    <div class="grade-box">
+                        <div class="grade-label">المعدل السنوي</div>
+                        <div class="grade-value empty">غير متوفر</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم المواد الجديدة لعبد الله مياز -->
+            <div class="page-section" id="specialSubjectsSection" style="display: none;">
+                <h3 class="section-title">
+                    <i class="fas fa-heart"></i> مهارات الحياة الأساسية - الصف الأول صلوحي
+                </h3>
+
+                <!-- بطاقات المواد الجديدة -->
+                <div class="subject-cards">
+                    <div class="subject-card food">
+                        <div class="subject-icon-large">
+                            <i class="fas fa-utensils food-icon"></i>
+                        </div>
+                        <div class="subject-name">الأكل</div>
+                        <div class="subject-grade">8.0</div>
+                    </div>
+
+                    <div class="subject-card sleep">
+                        <div class="subject-icon-large">
+                            <i class="fas fa-bed sleep-icon"></i>
+                        </div>
+                        <div class="subject-name">النوم</div>
+                        <div class="subject-grade">9.0</div>
+                    </div>
+
+                    <div class="subject-card intelligence">
+                        <div class="subject-icon-large">
+                            <i class="fas fa-brain intelligence-icon"></i>
+                        </div>
+                        <div class="subject-name">الذكاء</div>
+                        <div class="subject-grade">10.0</div>
+                    </div>
+
+                    <div class="subject-card learning">
+                        <div class="subject-icon-large">
+                            <i class="fas fa-book learning-icon"></i>
+                        </div>
+                        <div class="subject-name">التعلم</div>
+                        <div class="subject-grade">10.0</div>
+                    </div>
+
+                    <div class="subject-card happiness">
+                        <div class="subject-icon-large">
+                            <i class="fas fa-smile happiness-icon"></i>
+                        </div>
+                        <div class="subject-name">التبشبش</div>
+                        <div class="subject-grade">9.0</div>
+                    </div>
+                </div>
+
+                <!-- جدول النتائج التفصيلي -->
+                <div style="margin-top: 40px;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 20px; font-size: 20px;">
+                        <i class="fas fa-list-alt"></i> تفاصيل النقاط المحصل عليها
+                    </h4>
+                    <table class="special-grades-table">
+                        <thead>
+                            <tr>
+                                <th>المادة</th>
+                                <th>الدرجة</th>
+                                <th>التقييم</th>
+                                <th>الملاحظات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="specialGradesTableBody">
+                            <!-- سيتم ملؤها بالجافاسكريبت -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- رسالة ممتعة -->
+                <div class="fun-message">
+                    <p>
+                        <i class="fas fa-child" style="color: #FF6B6B;"></i> عبد الله يتميز في مهارات الحياة الأساسية!
+                        <i class="fas fa-star" style="color: #FFD166;"></i>
+                        <br> الذكاء والتعلم بمعدل 10/10 يدل على طفل مميز ومستقبل واعد!
+                    </p>
+                </div>
+            </div>
+
+            <!-- جدول النتائج التقليدي -->
+            <div class="page-section" id="gradesTableSection" style="display: none;">
+                <h3 class="section-title">تفاصيل النقاط المحصل عليها - الفصل الأول</h3>
+                <table class="special-grades-table">
+                    <thead>
+                        <tr>
+                            <th>المادة</th>
+                            <th>الفحص 1</th>
+                            <th>الفحص 2</th>
+                            <th>الامتحان</th>
+                            <th>المعدل</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>اللغة العربية</td>
+                            <td>10.0</td>
+                            <td>9.5</td>
+                            <td>9.0</td>
+                            <td>9.5</td>
+                        </tr>
+                        <tr>
+                            <td>الرياضيات</td>
+                            <td>9.5</td>
+                            <td>9.0</td>
+                            <td>8.5</td>
+                            <td>9.0</td>
+                        </tr>
+                        <tr>
+                            <td>التربية الإسلامية</td>
+                            <td>10.5</td>
+                            <td>10.0</td>
+                            <td>9.5</td>
+                            <td>10.0</td>
+                        </tr>
+                        <tr>
+                            <td>التربية المدنية</td>
+                            <td>9.0</td>
+                            <td>9.5</td>
+                            <td>9.0</td>
+                            <td>9.2</td>
+                        </tr>
+                        <tr>
+                            <td>التربية الفنية</td>
+                            <td>10.0</td>
+                            <td>10.0</td>
+                            <td>9.5</td>
+                            <td>9.8</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- رسالة خاصة لنتائج التمهيدي -->
+            <div class="motivational-message" id="tamhidiMessage">
+                <p>مرحلة التمهيدي هي أساس رحلة التعليم. التركيز هنا على تنمية المهارات الأساسية والاستمتاع بالتعلم. معدل 9.85 إنجاز ممتاز يدل على تفوق ابنتكم في هذه المرحلة التأسيسية المهمة!</p>
+            </div>
+
+            <!-- رسالة خاصة لنتائج الصلوحي -->
+            <div class="motivational-message" id="salouhiMessage" style="display: none;">
+                <p>الصف الأول صلوحي يركز على تنمية مهارات الحياة الأساسية والاستمتاع بالطفولة. عبد الله يبلي بلاءً حسناً في جميع المجالات، خاصة في الذكاء والتعلم! <i class="fas fa-heart" style="color: #FF6B6B;"></i></p>
+            </div>
+
+            <!-- قسم تحميل المعدل - يظهر فقط لعبد الله مياز -->
+            <div class="download-grade-section" id="downloadGradeSection">
+                <h3 class="section-title">تحميل معدل عبد الله مياز</h3>
+                <div style="padding: 20px; background: rgba(255, 255, 255, 0.7); border-radius: var(--border-radius); margin: 20px 0;">
+                    <div class="grade-value special" style="font-size: 48px; margin-bottom: 15px;">9.16</div>
+                    <p style="color: var(--dark-color); font-size: 18px; font-weight: 700; margin-bottom: 5px;">معدل عبد الله مياز - الفصل الأول</p>
+                    <p class="grade-details">الصف الأول صلوحي - القسم 2</p>
+                </div>
+                <button class="btn btn-login" id="downloadGradeBtn" style="width: 100%; max-width: 300px; margin: 0 auto;">
+                    <i class="fas fa-download"></i>
+                    تحميل صورة المعدل
+                </button>
+                <p style="color: #777; font-size: 14px; margin-top: 15px;">سيتم تحميل صورة المعدل الرسمية بصيغة JPG</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>جميع الحقوق محفوظة © 2025 وزارة التربية الوطنية - مدرسة براهيم</p>
+        </footer>
+    </div>
+
+    <!-- صفحة صور تذكارية -->
+    <div class="gallery-container" id="galleryContainer">
+        <header class="page-header">
+            <div class="user-info">
+                <div class="user-avatar">
+                    ع
+                </div>
+                <div>
+                    <h2 class="page-title"><i class="fas fa-images"></i> صور تذكارية</h2>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 16px;">عيطر هاجر</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="backFromGalleryBtn">
+                    <i class="fas fa-arrow-right"></i> العودة
+                </button>
+                <button class="logout-btn" id="logoutFromGalleryBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="page-section">
+                <h3 class="section-title">معرض الصور التذكارية</h3>
+                <p style="color: #555; margin-bottom: 30px; font-size: 18px;">هنا يمكنك مشاهدة الصور التذكارية الجميلة لأبنائكم في المدرسة. اضغط على أي صورة لعرضها بحجم أكبر.</p>
+
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- سيتم إضافة الصور ديناميكياً -->
+                </div>
+            </div>
+
+            <!-- رسالة محفزة -->
+            <div class="motivational-message">
+                <p>الذكريات هي كنز لا يفنى. هذه الصور تحفظ لحظات جميلة من رحلة أبنائكم التعليمية في مدرسة براهيم.</p>
+            </div>
+
+            <!-- رسالة تهنئة -->
+            <div class="congrats-message">
+                <h4><i class="fas fa-camera"></i> لحظات لا تنسى!</h4>
+                <p>كل صورة تحكي قصة نجاح وفرحة في رحلة التعلم. استمتعوا بهذه الذكريات الجميلة!</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>جميع الحقوق محفوظة © 2025 وزارة التربية الوطنية - مدرسة براهيم</p>
+        </footer>
+    </div>
+
+    <!-- صفحة فيديوهات طريفة -->
+    <div class="videos-container" id="videosContainer">
+        <header class="page-header">
+            <div class="user-info">
+                <div class="user-avatar">
+                    ع
+                </div>
+                <div>
+                    <h2 class="page-title"><i class="fas fa-video"></i> فيديوهات طريفة</h2>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 16px;">عيطر هاجر</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="backFromVideosBtn">
+                    <i class="fas fa-arrow-right"></i> العودة
+                </button>
+                <button class="logout-btn" id="logoutFromVideosBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="videos-header-section">
+                <h2 class="videos-main-title">معرض الفيديوهات الطريفة</h2>
+                <p class="videos-subtitle">استمتع بمشاهدة الفيديوهات الطريفة والمضحكة لأبنائكم في المدرسة. اضغط على أي فيديو لمشاهدته بحجم أكبر مع تأثيرات رائعة.</p>
+
+                <div class="views-counter">
+                    <div class="counter-item">
+                        <span class="counter-value" id="totalVideos">2</span>
+                        <span class="counter-label">فيديو متاح</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-value" id="totalDuration">3:15</span>
+                        <span class="counter-label">دقائق مشاهدة</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-value" id="totalLaughs">50+</span>
+                        <span class="counter-label">ضجة من الضحك</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="videos-features">
+                <div class="feature-box">
+                    <div class="feature-icon">😄</div>
+                    <h4 class="feature-title">ضحك ومرح</h4>
+                    <p class="feature-description">لحظات مضحكة ومواقف طريفة في الفصل الدراسي</p>
+                    <div class="star-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🎭</div>
+                    <h4 class="feature-title">تعبير حر</h4>
+                    <p class="feature-description">لحظات من الضحك والمرح أثناء الأنشطة المدرسية</p>
+                    <div class="star-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">☆</span>
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🎬</div>
+                    <h4 class="feature-title">جودة عالية</h4>
+                    <p class="feature-description">جميع الفيديوهات بدقة عالية وصوت واضح</p>
+                    <div class="star-rating">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="videos-grid-enhanced" id="videosGridEnhanced">
+                <!-- سيتم إضافة الفيديوهات ديناميكياً -->
+            </div>
+
+            <div class="special-video-message">
+                <h4>الضحك هو غذاء الروح</h4>
+                <p>هذه الفيديوهات الطريفة تحفظ أجمل لحظات المرح والفرح في رحلة أبنائكم التعليمية.</p>
+            </div>
+
+            <button class="watch-all-btn" id="watchAllBtn">
+                <i class="fas fa-play-circle"></i> مشاهدة جميع الفيديوهات
+            </button>
+
+            <!-- رسالة محفزة -->
+            <div class="motivational-message">
+                <p>الضحكة هي أفضل دواء! هذه الفيديوهات تذكرنا بمدى أهمية الفرح والمرح في حياة أبنائنا.</p>
+            </div>
+
+            <!-- رسالة تهنئة -->
+            <div class="congrats-message">
+                <h4><i class="fas fa-smile"></i> لحظات من المرح والفرح!</h4>
+                <p>كل ضحكة هي شهادة على طفولة سعيدة وصحية. استمتعوا بهذه اللحظات الجميلة مع أبنائكم!</p>
+            </div>
+
+            <!-- ملاحظة -->
+            <div class="important-note">
+                <p><strong>ملاحظة:</strong> جميع الفيديوهات آمنة ومناسبة للأطفال، وتم انتقاؤها بعناية لتناسب جميع الأعمار.</p>
+            </div>
+
+            <!-- تأثير الطوفان الخاص بصفحة الفيديوهات -->
+            <div class="flood-effect" id="videosFloodEffect"></div>
+        </main>
+
+        <footer class="footer">
+            <p>جميع الحقوق محفوظة © 2025 وزارة التربية الوطنية - مدرسة براهيم</p>
+        </footer>
+    </div>
+
+    <!-- Lightbox لعرض الصور -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <img class="lightbox-content" id="lightboxImage" src="" alt="صورة تذكارية">
+        <div class="lightbox-counter" id="lightboxCounter">1 / 9</div>
+    </div>
+
+    <!-- مشغل الفيديو -->
+    <div class="video-player" id="videoPlayer">
+        <div class="video-player-content">
+            <video class="video-player-video" id="videoPlayerVideo" controls preload="metadata" playsinline muted>
+                <!-- سيتم تعيين مصدر الفيديو ديناميكياً -->
+            </video>
+            <div class="video-player-controls">
+                <h3 class="video-player-title" id="videoPlayerTitle">فيديو طريف</h3>
+                <button class="video-player-close" id="videoPlayerClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // إصلاح مشكلة التمرير على الهواتف
+        document.addEventListener('DOMContentLoaded', function() {
+            // إصلاح التمرير على الهواتف
+            document.body.style.overflow = 'auto';
+            document.body.style.height = 'auto';
+
+            // منع السلوك الافتراضي لبعض الأحداث التي تمنع التمرير
+            document.addEventListener('touchmove', function(e) {
+                // السماح بالتمرير دائماً
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') {
+                    return;
+                }
+
+                // منع السلوك الافتراضي فقط على العناصر التي لا تحتاج إليه
+                if (e.target.closest('.btn') || e.target.closest('.dashboard-card') ||
+                    e.target.closest('.student-item') || e.target.closest('.gallery-item') ||
+                    e.target.closest('.video-card')) {
+                    // لا تمنع التمرير
+                    return;
+                }
+            }, {
+                passive: true
+            });
+
+            // تحسين تجربة اللمس على الأزرار
+            document.querySelectorAll('.btn, .dashboard-card, .student-item, .gallery-item, .video-card, .feature-box').forEach(element => {
+                element.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+
+                element.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                });
+
+                element.addEventListener('touchcancel', function() {
+                    this.style.transform = '';
+                });
+            });
+        });
+
+        // تأثير Matrix في الخلفية
+        const canvas = document.getElementById('matrix-bg');
+        const ctx = canvas.getContext('2d');
+
+        // ضبط حجم canvas ليكون مساوياً لحجم النافذة
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+
+        // أحرف Matrix
+        const letters = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+        const lettersArray = letters.split('');
+
+        const fontSize = 18;
+        let columns = canvas.width / fontSize;
+
+        // قطرات Matrix
+        const drops = [];
+        for (let i = 0; i < columns; i++) {
+            drops[i] = Math.floor(Math.random() * canvas.height / fontSize) * fontSize;
+        }
+
+        // رسم تأثير Matrix بلون شفاف جميل
+        function drawMatrix() {
+            // خلفية شبه شفافة لخلق تأثير التتبع
+            ctx.fillStyle = 'rgba(10, 25, 41, 0.03)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // لون أحرف Matrix - تدرج أزرق شفاف وجميل
+            ctx.fillStyle = 'rgba(87, 166, 199, 0.4)';
+            ctx.font = `bold ${fontSize}px 'Courier New', monospace`;
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = lettersArray[Math.floor(Math.random() * lettersArray.length)];
+                const x = i * fontSize;
+                const y = drops[i] * fontSize;
+
+                // تأثير تدرج لوني
+                const gradient = ctx.createLinearGradient(x, y, x, y + fontSize * 2);
+                gradient.addColorStop(0, 'rgba(135, 206, 235, 0.8)');
+                gradient.addColorStop(0.5, 'rgba(87, 166, 199, 0.6)');
+                gradient.addColorStop(1, 'rgba(26, 95, 122, 0.4)');
+
+                ctx.fillStyle = gradient;
+                ctx.fillText(text, x, y);
+
+                // إسقاط القطرات
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+
+                drops[i] += 0.8;
+            }
+        }
+
+        // تشغيل تأثير Matrix
+        const matrixInterval = setInterval(drawMatrix, 70);
+
+        // تحديث حجم canvas عند تغيير حجم النافذة
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                resizeCanvas();
+                columns = canvas.width / fontSize;
+
+                // إعادة تعيين القطرات
+                drops.length = 0;
+                for (let i = 0; i < columns; i++) {
+                    drops[i] = Math.floor(Math.random() * canvas.height / fontSize) * fontSize;
+                }
+            }, 250);
+        });
+
+        // تحديث التاريخ والوقت
+        function updateDateTime() {
+            const now = new Date();
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            const dateString = now.toLocaleDateString('ar-EG', options);
+            document.getElementById('current-date').textContent = dateString;
+
+            let hours = now.getHours();
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            const ampm = hours >= 12 ? 'مساءً' : 'صباحاً';
+            hours = hours % 12 || 12;
+            const timeString = `${hours}:${minutes}:${seconds} ${ampm}`;
+            document.getElementById('current-time').textContent = timeString;
+        }
+
+        // تعيين كود التحقق CAPTCHA إلى vrx.q0 دائماً
+        document.getElementById('captchaText').textContent = 'vrx.q0';
+        const fixedCaptcha = 'vrx.q0';
+
+        // تحديث كود CAPTCHA (سيظل vrx.q0 دائماً)
+        document.getElementById('refreshCaptcha').addEventListener('click', function() {
+            document.getElementById('captchaText').textContent = fixedCaptcha;
+            document.getElementById('captchaInput').value = '';
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 10);
+        });
+
+        // عرض/إخفاء رسائل التغذية الراجعة
+        function showMessage(type, message) {
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            if (type === 'success') {
+                successMsg.querySelector('span').textContent = message;
+                successMsg.style.display = 'flex';
+            } else if (type === 'error') {
+                errorMsg.querySelector('span').textContent = message;
+                errorMsg.style.display = 'flex';
+                errorMsg.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    errorMsg.style.animation = '';
+                }, 500);
+            }
+        }
+
+        // نظام التنقل بين الصفحات
+        const pages = {
+            login: document.getElementById('loginContainer'),
+            dashboard: document.getElementById('dashboardContainer'),
+            childrenList: document.getElementById('childrenListPage'),
+            studentResults: document.getElementById('studentResultsPage'),
+            gallery: document.getElementById('galleryContainer'),
+            videos: document.getElementById('videosContainer')
+        };
+
+        let currentPage = 'login';
+        let currentStudent = null;
+        let currentGalleryImageIndex = 0;
+        const galleryImages = [
+            'islam1.jpg', 'islam2.jpg', 'islam3.jpg',
+            'islam4.jpg', 'islam5.jpg', 'islam6.jpg',
+            'islam7.jpg', 'islam8.jpg', 'islam9.jpg'
+        ];
+
+        // بيانات الفيديوهات الطريفة
+        let currentVideoIndex = 0;
+        const funnyVideos = [{
+            title: "لحظات مضحكة في الفصل",
+            filename: "islam11.mp4",
+            duration: "1:45",
+            description: "لحظات مرحة وضحك في حصة الرسم"
+        }, {
+            title: "رقصات طريفة في الفسحة",
+            filename: "islam12.mp4",
+            duration: "2:30",
+            description: "أطفال يستمتعون بوقت الفسحة برقصات ممتعة"
+        }];
+
+        function navigateTo(pageName) {
+            document.body.style.opacity = '0.7';
+
+            setTimeout(() => {
+                Object.values(pages).forEach(page => {
+                    page.style.display = 'none';
+                    page.style.opacity = '0';
+                    page.style.transform = pageName === 'dashboard' ? 'translateY(30px)' : 'translateY(40px)';
+                });
+
+                const targetPage = pages[pageName];
+                targetPage.style.display = pageName === 'login' ? 'flex' : 'block';
+
+                setTimeout(() => {
+                    targetPage.style.opacity = '1';
+                    targetPage.style.transform = 'translateY(0)';
+                    document.body.style.opacity = '1';
+
+                    targetPage.style.animation = 'fadeIn 0.8s';
+                }, 50);
+
+                currentPage = pageName;
+
+                if (pageName === 'dashboard') {
+                    setTimeout(() => {
+                        const cards = document.querySelectorAll('.dashboard-card');
+                        cards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.style.animation = `slideUp 0.8s forwards ${0.3 + index * 0.2}s`;
+                            }, 100);
+                        });
+                    }, 300);
+                }
+
+                if (pageName === 'studentResults' && currentStudent) {
+                    updateStudentResults(currentStudent);
+                }
+
+                if (pageName === 'gallery') {
+                    loadGalleryImages();
+                    createFlowerEffect();
+                }
+
+                if (pageName === 'videos') {
+                    loadFunnyVideosEnhanced();
+                    createVideoFlowerEffect();
+                    createFloodEffect();
+                }
+            }, 300);
+        }
+
+        // تحديث صفحة النتائج حسب الطالب
+        function updateStudentResults(studentName) {
+            const studentIdElement = document.getElementById('studentId');
+            const studentNameElement = document.getElementById('studentName');
+            const schoolInfoElement = document.getElementById('schoolInfo');
+            const classInfoElement = document.getElementById('classInfo');
+            const sectionInfoElement = document.getElementById('sectionInfo');
+            const firstTermGradeElement = document.getElementById('firstTermGrade');
+            const congratsMessageElement = document.getElementById('congratsMessage');
+            const motivationalTextElement = document.getElementById('motivationalText');
+            const gradesTableSection = document.getElementById('gradesTableSection');
+            const specialSubjectsSection = document.getElementById('specialSubjectsSection');
+            const tamhidiMessage = document.getElementById('tamhidiMessage');
+            const salouhiMessage = document.getElementById('salouhiMessage');
+            const specialGradesTableBody = document.getElementById('specialGradesTableBody');
+            const downloadGradeSection = document.getElementById('downloadGradeSection');
+
+            if (studentName === 'يسرى مياز') {
+                // بيانات يسرى مياز (الصف الأول تمهيدي)
+                studentIdElement.textContent = '1000816110365100';
+                studentNameElement.textContent = 'يسرى مياز';
+                schoolInfoElement.textContent = 'مدرسة براهيم الابتدائية - الفرع الرئيسي';
+                classInfoElement.textContent = 'الصف الأول تمهيدي';
+                sectionInfoElement.textContent = 'القسم أ';
+                firstTermGradeElement.textContent = '9.85';
+                motivationalTextElement.textContent = 'ابنتكم تبذل جهداً ممتازاً في رحلتها التعليمية الأولى. استمروا في تشجيعها!';
+
+                gradesTableSection.style.display = 'block';
+                specialSubjectsSection.style.display = 'none';
+                tamhidiMessage.style.display = 'block';
+                salouhiMessage.style.display = 'none';
+                downloadGradeSection.style.display = 'none';
+
+                firstTermGradeElement.classList.add('special');
+
+            } else if (studentName === 'عبد الله مياز') {
+                // بيانات عبد الله مياز (الصف الأول صلوحي)
+                studentIdElement.textContent = '1000816110405200';
+                studentNameElement.textContent = 'عبد الله مياز';
+                schoolInfoElement.textContent = 'مدرسة براهيم الابتدائية - الفرع الرئيسي';
+                classInfoElement.textContent = 'الصف الأول صلوحي';
+                sectionInfoElement.textContent = 'القسم 2';
+                firstTermGradeElement.textContent = '9.16';
+                motivationalTextElement.textContent = 'ابنكم يبلي بلاءً حسناً في مهارات الحياة الأساسية! الذكاء والتعلم بمعدل 10/10 إنجاز رائع!';
+
+                gradesTableSection.style.display = 'none';
+                specialSubjectsSection.style.display = 'block';
+                tamhidiMessage.style.display = 'none';
+                salouhiMessage.style.display = 'block';
+                downloadGradeSection.style.display = 'block';
+
+                firstTermGradeElement.classList.add('special');
+
+                // ملء جدول المواد الجديدة
+                const specialSubjects = [{
+                    name: 'الأكل',
+                    grade: '8.0',
+                    evaluation: 'جيد جداً',
+                    notes: 'يتناول الطعام بانتظام ويستمتع به'
+                }, {
+                    name: 'النوم',
+                    grade: '9.0',
+                    evaluation: 'ممتاز',
+                    notes: 'ينام بشكل منتظم وهادئ'
+                }, {
+                    name: 'الذكاء',
+                    grade: '10.0',
+                    evaluation: 'متميز',
+                    notes: 'يظهر ذكاءً حاداً وقدرات عقلية ممتازة'
+                }, {
+                    name: 'التعلم',
+                    grade: '10.0',
+                    evaluation: 'متميز',
+                    notes: 'يتعلم بسرعة ويحفظ المعلومات بسهولة'
+                }, {
+                    name: 'التبشبش',
+                    grade: '9.0',
+                    evaluation: 'ممتاز',
+                    notes: 'طفل سعيد ومتفائل دائماً'
+                }];
+
+                specialGradesTableBody.innerHTML = '';
+                specialSubjects.forEach(subject => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>
+                            <strong>${subject.name}</strong>
+                            ${subject.name === 'الأكل' ? '<i class="fas fa-utensils food-icon subject-icon"></i>' : ''}
+                            ${subject.name === 'النوم' ? '<i class="fas fa-bed sleep-icon subject-icon"></i>' : ''}
+                            ${subject.name === 'الذكاء' ? '<i class="fas fa-brain intelligence-icon subject-icon"></i>' : ''}
+                            ${subject.name === 'التعلم' ? '<i class="fas fa-book learning-icon subject-icon"></i>' : ''}
+                            ${subject.name === 'التبشبش' ? '<i class="fas fa-smile happiness-icon subject-icon"></i>' : ''}
+                        </td>
+                        <td><strong>${subject.grade}</strong></td>
+                        <td><span class="card-badge">${subject.evaluation}</span></td>
+                        <td>${subject.notes}</td>
+                    `;
+                    specialGradesTableBody.appendChild(row);
+                });
+            }
+        }
+
+        // تحميل صور المعرض
+        function loadGalleryImages() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            galleryGrid.innerHTML = '';
+
+            galleryImages.forEach((image, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.setAttribute('data-index', index);
+                galleryItem.innerHTML = `
+                    <img src="${image}" alt="صورة تذكارية ${index + 1}" class="gallery-image">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">صورة تذكارية ${index + 1}</div>
+                        <div class="gallery-date">2025</div>
+                    </div>
+                `;
+                galleryGrid.appendChild(galleryItem);
+
+                // إضافة حدث النقر لعرض الصورة
+                galleryItem.addEventListener('click', function() {
+                    openLightbox(index);
+                });
+            });
+        }
+
+        // تحميل الفيديوهات الطريفة - النسخة المحسنة
+        function loadFunnyVideosEnhanced() {
+            const videosGridEnhanced = document.getElementById('videosGridEnhanced');
+            videosGridEnhanced.innerHTML = '';
+
+            // إضافة الفيديوهات
+            funnyVideos.forEach((video, index) => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                videoCard.setAttribute('data-index', index);
+
+                videoCard.innerHTML = `
+                    <div class="video-glow-effect"></div>
+                    <div class="video-card-header">
+                        <h3 class="video-card-title">${video.title}</h3>
+                        <div class="video-card-subtitle">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>تم التحميل: مارس 2025</span>
+                        </div>
+                    </div>
+                    <div class="video-card-body">
+                        <p class="video-card-description">${video.description}</p>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-top: 15px;">
+                            <span style="color: #666; font-size: 14px;"><i class="fas fa-tag"></i> فئة: طريف</span>
+                            <span style="color: #666; font-size: 14px;"><i class="fas fa-heart" style="color: #FF6B6B;"></i> 25 إعجاب</span>
+                        </div>
+                    </div>
+                    <div class="video-card-footer">
+                        <div class="video-duration-badge">
+                            <i class="fas fa-clock"></i>
+                            ${video.duration}
+                        </div>
+                        <button class="video-play-button-card" data-index="${index}">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                `;
+
+                videosGridEnhanced.appendChild(videoCard);
+
+                // إضافة حدث النقر لتشغيل الفيديو
+                const playButton = videoCard.querySelector('.video-play-button-card');
+                playButton.addEventListener('click', function(e) {
+                    e.stopPropagation(); // منع تفعيل حدث النقر على البطاقة
+                    playVideoEnhanced(index);
+                });
+
+                videoCard.addEventListener('click', function() {
+                    playVideoEnhanced(index);
+                });
+            });
+
+            // إضافة حدث لزر مشاهدة الكل
+            document.getElementById('watchAllBtn').addEventListener('click', function() {
+                // تشغيل أول فيديو عند الضغط على زر مشاهدة الكل
+                playVideoEnhanced(0);
+            });
+
+            // تأثيرات الورود المتطايرة للفيديوهات
+            createVideoFlowerEffect();
+            createFloodEffect();
+        }
+
+        // فتح Lightbox للصورة
+        function openLightbox(index) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+
+            currentGalleryImageIndex = index;
+            lightboxImage.src = galleryImages[index];
+            lightboxCounter.textContent = `${index + 1} / ${galleryImages.length}`;
+
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // تشغيل الفيديو - النسخة المحسنة
+        function playVideoEnhanced(index) {
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoPlayerVideo = document.getElementById('videoPlayerVideo');
+            const videoPlayerTitle = document.getElementById('videoPlayerTitle');
+            const video = funnyVideos[index];
+
+            currentVideoIndex = index;
+
+            // إزالة الفيديو السابق من الذاكرة
+            videoPlayerVideo.pause();
+            videoPlayerVideo.src = '';
+            videoPlayerVideo.currentTime = 0;
+
+            // تعيين مصدر الفيديو الجديد
+            videoPlayerVideo.src = video.filename;
+            videoPlayerTitle.textContent = video.title;
+
+            // تحسين تحميل الفيديو
+            videoPlayerVideo.preload = 'auto';
+            videoPlayerVideo.load();
+
+            videoPlayer.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // إضافة تأثيرات عند تشغيل الفيديو
+            createExplosionEffect();
+
+            // محاولة تشغيل الفيديو بعد تحميله
+            const playPromise = videoPlayerVideo.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                        // التشغيل تلقائيًا بدأ
+                        console.log('الفيديو يشتغل تلقائياً');
+                    })
+                    .catch(error => {
+                        // إذا لم يمكن التشغيل التلقائي، نعرض زر التشغيل
+                        console.log('التشغيل التلقائي غير مسموح، عرض عناصر التحكم');
+                        videoPlayerVideo.controls = true;
+
+                        // محاولة تشغيل الفيديو بعد تفاعل المستخدم
+                        videoPlayerVideo.addEventListener('click', function playVideoOnce() {
+                            videoPlayerVideo.play();
+                            videoPlayerVideo.removeEventListener('click', playVideoOnce);
+                        }, {
+                            once: true
+                        });
+                    });
+            }
+        }
+
+        // تأثير انفجار المرح عند تشغيل الفيديو
+        function createExplosionEffect() {
+            const emojis = ['😄', '😂', '🤣', '😆', '🎉', '🎊', '✨', '🌟', '🎬', '🎥'];
+
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'video-flower';
+                    emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = Math.random() * 100 + 'vw';
+                    emoji.style.top = Math.random() * 100 + 'vh';
+                    emoji.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    emoji.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                    emoji.style.opacity = Math.random() * 0.8 + 0.2;
+
+                    document.body.appendChild(emoji);
+
+                    // إزالة الإيموجي بعد انتهاء الأنيميشن
+                    setTimeout(() => {
+                        if (emoji.parentNode) {
+                            emoji.parentNode.removeChild(emoji);
+                        }
+                    }, 3000);
+                }, i * 100);
+            }
+        }
+
+        // إغلاق Lightbox
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // إغلاق مشغل الفيديو
+        function closeVideoPlayer() {
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoPlayerVideo = document.getElementById('videoPlayerVideo');
+
+            videoPlayerVideo.pause();
+            videoPlayerVideo.currentTime = 0;
+            videoPlayer.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // التنقل بين الصور في Lightbox
+        function navigateLightbox(direction) {
+            if (direction === 'next') {
+                currentGalleryImageIndex = (currentGalleryImageIndex + 1) % galleryImages.length;
+            } else if (direction === 'prev') {
+                currentGalleryImageIndex = (currentGalleryImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            }
+
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+
+            lightboxImage.src = galleryImages[currentGalleryImageIndex];
+            lightboxCounter.textContent = `${currentGalleryImageIndex + 1} / ${galleryImages.length}`;
+        }
+
+        // تأثير الورود المتطايرة للمعرض
+        let flowerInterval;
+
+        function createFlowerEffect() {
+            const flowers = ['🌸', '🌺', '🌹', '🌷', '💮', '🏵️', '🌻', '🌼'];
+
+            flowerInterval = setInterval(() => {
+                if (currentPage !== 'gallery') {
+                    clearInterval(flowerInterval);
+                    return;
+                }
+
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                flower.style.animationDuration = (Math.random() * 5 + 3) + 's';
+                flower.style.opacity = Math.random() * 0.7 + 0.3;
+
+                document.body.appendChild(flower);
+
+                // إزالة الوردة بعد انتهاء الأنيميشن
+                setTimeout(() => {
+                    if (flower.parentNode) {
+                        flower.parentNode.removeChild(flower);
+                    }
+                }, 8000);
+            }, 300);
+        }
+
+        // تأثير الورود المتطايرة للفيديوهات
+        let videoFlowerInterval;
+
+        function createVideoFlowerEffect() {
+            const flowers = ['🎬', '🎥', '📹', '🎞️', '🌟', '✨', '🎭', '🤣', '😄', '🎉'];
+
+            videoFlowerInterval = setInterval(() => {
+                if (currentPage !== 'videos') {
+                    clearInterval(videoFlowerInterval);
+                    return;
+                }
+
+                const flower = document.createElement('div');
+                flower.className = 'video-flower';
+                flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                flower.style.animationDuration = (Math.random() * 4 + 2) + 's';
+                flower.style.opacity = Math.random() * 0.8 + 0.2;
+                flower.style.color = getRandomColor();
+
+                document.body.appendChild(flower);
+
+                // إزالة الوردة بعد انتهاء الأنيميشن
+                setTimeout(() => {
+                    if (flower.parentNode) {
+                        flower.parentNode.removeChild(flower);
+                    }
+                }, 6000);
+            }, 200);
+        }
+
+        // تأثير الطوفان
+        function createFloodEffect() {
+            const floodEffect = document.getElementById('videosFloodEffect');
+            if (floodEffect) {
+                floodEffect.style.animation = 'floodFlow 15s ease infinite';
+            }
+        }
+
+        // توليد لون عشوائي
+        function getRandomColor() {
+            const colors = [
+                '#FF6B6B', '#4ECDC4', '#FFD166', '#118AB2',
+                '#EF476F', '#06D6A0', '#FF9E6D', '#A663CC'
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function stopFlowerEffect() {
+            if (flowerInterval) {
+                clearInterval(flowerInterval);
+            }
+            if (videoFlowerInterval) {
+                clearInterval(videoFlowerInterval);
+            }
+        }
+
+        // التبديل إلى لوحة التحكم
+        function switchToDashboard() {
+            navigateTo('dashboard');
+        }
+
+        // التبديل إلى قائمة الأبناء
+        function switchToChildrenList() {
+            navigateTo('childrenList');
+        }
+
+        // التبديل إلى معرض الصور
+        function switchToGallery() {
+            navigateTo('gallery');
+        }
+
+        // التبديل إلى فيديوهات طريفة
+        function switchToFunnyVideos() {
+            navigateTo('videos');
+        }
+
+        // التبديل إلى صفحة النتائج
+        function switchToStudentResults(studentName) {
+            currentStudent = studentName;
+            navigateTo('studentResults');
+        }
+
+        // العودة إلى الصفحة السابقة
+        function goBack() {
+            if (currentPage === 'childrenList' || currentPage === 'studentResults' || currentPage === 'gallery' || currentPage === 'videos') {
+                navigateTo('dashboard');
+                stopFlowerEffect();
+            } else if (currentPage === 'dashboard') {
+                navigateTo('login');
+                stopFlowerEffect();
+            }
+        }
+
+        // معالجة تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const captchaInput = document.getElementById('captchaInput').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            showMessage('success', '');
+            showMessage('error', '');
+
+            if (captchaInput.toLowerCase() !== fixedCaptcha.toLowerCase()) {
+                showMessage('error', 'رمز التحقق غير صحيح. الرجاء إدخال vrx.q0');
+                document.getElementById('captchaInput').value = '';
+                document.getElementById('captchaInput').style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    document.getElementById('captchaInput').style.animation = '';
+                }, 500);
+                return;
+            }
+
+            document.getElementById('loginBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري تسجيل الدخول...';
+            document.getElementById('loginBtn').disabled = true;
+
+            const demoEmail = "student@brahim-school.edu.dz";
+            const demoPassword = "brahim2025";
+
+            setTimeout(() => {
+                if (email === demoEmail && password === demoPassword) {
+                    showMessage('success', 'تم تسجيل الدخول بنجاح! جاري التوجيه إلى لوحة التحكم...');
+
+                    setTimeout(() => {
+                        switchToDashboard();
+                    }, 1500);
+
+                    if (rememberMe) {
+                        localStorage.setItem('brahim_school_remembered_email', email);
+                    } else {
+                        localStorage.removeItem('brahim_school_remembered_email');
+                    }
+                } else {
+                    showMessage('error', 'خطأ في البريد الإلكتروني أو كلمة المرور. الرجاء المحاولة مرة أخرى.');
+                    document.getElementById('captchaInput').value = '';
+                }
+
+                document.getElementById('loginBtn').innerHTML = '<i class="fas fa-sign-in-alt"></i> تسجيل الدخول';
+                document.getElementById('loginBtn').disabled = false;
+            }, 1500);
+        });
+
+        // معالجة نسيان كلمة المرور
+        document.getElementById('forgotPasswordLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            const email = prompt("الرجاء إدخال بريدك الإلكتروني لإرسال رابط إعادة تعيين كلمة المرور:");
+            if (email) {
+                alert(`سيتم إرسال رابط إعادة تعيين كلمة المرور إلى ${email}\n(هذه مجرد محاكاة للوظيفة)`);
+            }
+        });
+
+        // زر تسجيل جديد
+        document.getElementById('registerBtn').addEventListener('click', function() {
+            alert("سيتم توجيهك إلى صفحة التسجيل الجديد. في التطبيق الحقيقي، ستكون هناك صفحة منفصلة للتسجيل.");
+        });
+
+        // زر إستعادة كلمة المرور
+        document.getElementById('resetPasswordBtn').addEventListener('click', function() {
+            const email = prompt("الرجاء إدخال بريدك الإلكتروني المسجل لدى المدرسة:");
+            if (email) {
+                alert(`سيتم إرسال تعليمات إعادة تعيين كلمة المرور إلى ${email}\n(هذه مجرد محاكاة للوظيفة)`);
+            }
+        });
+
+        // أحداث البطاقات التفاعلية في لوحة التحكم
+        document.getElementById('myChildrenCard').addEventListener('click', function() {
+            switchToChildrenList();
+        });
+
+        document.getElementById('childrenResultsCard').addEventListener('click', function() {
+            switchToChildrenList();
+        });
+
+        document.getElementById('memoryPicturesCard').addEventListener('click', function() {
+            switchToGallery();
+        });
+
+        document.getElementById('funnyVideosCard').addEventListener('click', function() {
+            switchToFunnyVideos();
+        });
+
+        // أحداث العناصر في صفحة قائمة الأبناء
+        document.querySelectorAll('.student-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const studentName = this.getAttribute('data-student-name');
+                switchToStudentResults(studentName);
+            });
+        });
+
+        // أحداث أزرار العودة
+        document.getElementById('backFromChildrenListBtn').addEventListener('click', function() {
+            goBack();
+        });
+
+        document.getElementById('backFromResultsBtn').addEventListener('click', function() {
+            goBack();
+        });
+
+        document.getElementById('backFromGalleryBtn').addEventListener('click', function() {
+            goBack();
+        });
+
+        document.getElementById('backFromVideosBtn').addEventListener('click', function() {
+            goBack();
+        });
+
+        document.getElementById('homeBtn').addEventListener('click', function() {
+            navigateTo('dashboard');
+            stopFlowerEffect();
+        });
+
+        // أحداث أزرار تسجيل الخروج
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm("هل أنت متأكد من تسجيل الخروج؟")) {
+                navigateTo('login');
+                stopFlowerEffect();
+            }
+        });
+
+        document.getElementById('logoutFromChildrenListBtn').addEventListener('click', function() {
+            if (confirm("هل أنت متأكد من تسجيل الخروج؟")) {
+                navigateTo('login');
+                stopFlowerEffect();
+            }
+        });
+
+        document.getElementById('logoutFromResultsBtn').addEventListener('click', function() {
+            if (confirm("هل أنت متأكد من تسجيل الخروج؟")) {
+                navigateTo('login');
+                stopFlowerEffect();
+            }
+        });
+
+        document.getElementById('logoutFromGalleryBtn').addEventListener('click', function() {
+            if (confirm("هل أنت متأكد من تسجيل الخروج؟")) {
+                navigateTo('login');
+                stopFlowerEffect();
+            }
+        });
+
+        document.getElementById('logoutFromVideosBtn').addEventListener('click', function() {
+            if (confirm("هل أنت متأكد من تسجيل الخروج؟")) {
+                navigateTo('login');
+                stopFlowerEffect();
+            }
+        });
+
+        // معالجة زر تحميل المعدل
+        document.getElementById('downloadGradeBtn').addEventListener('click', function() {
+            // إنشاء رابط لتحميل الصورة
+            const link = document.createElement('a');
+            link.href = 'islam.jpg';
+            link.download = 'معدل_عبد_الله_مياز.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // تغيير نص الزر مؤقتاً للإشارة إلى نجاح التحميل
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-check-circle"></i> تم التحميل بنجاح!';
+            this.disabled = true;
+
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.disabled = false;
+            }, 3000);
+        });
+
+        // أحداث Lightbox
+        document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+        document.getElementById('lightboxPrev').addEventListener('click', () => navigateLightbox('prev'));
+        document.getElementById('lightboxNext').addEventListener('click', () => navigateLightbox('next'));
+
+        // إغلاق Lightbox عند النقر خارج الصورة
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // أحداث مشغل الفيديو
+        document.getElementById('videoPlayerClose').addEventListener('click', closeVideoPlayer);
+
+        // إغلاق مشغل الفيديو عند النقر خارج الفيديو
+        document.getElementById('videoPlayer').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeVideoPlayer();
+            }
+        });
+
+        // التنقل بين الصور باستخدام لوحة المفاتيح
+        document.addEventListener('keydown', function(e) {
+            const lightbox = document.getElementById('lightbox');
+            const videoPlayer = document.getElementById('videoPlayer');
+
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                } else if (e.key === 'ArrowRight') {
+                    navigateLightbox('next');
+                } else if (e.key === 'ArrowLeft') {
+                    navigateLightbox('prev');
+                }
+            } else if (videoPlayer.classList.contains('active')) {
+                if (e.key === 'Escape') {
+                    closeVideoPlayer();
+                }
+            }
+        });
+
+        // تحميل البريد الإلكتروني المحفوظ
+        window.addEventListener('load', function() {
+            updateDateTime();
+
+            const rememberedEmail = localStorage.getItem('brahim_school_remembered_email');
+            if (rememberedEmail) {
+                document.getElementById('email').value = rememberedEmail;
+                document.getElementById('rememberMe').checked = true;
+            }
+
+            // تحسين تجربة اللمس على الهواتف
+            if ('ontouchstart' in window) {
+                document.body.classList.add('touch-device');
+            }
+        });
+
+        // تحديث الوقت كل ثانية
+        setInterval(updateDateTime, 1000);
+
+        // إضافة أنيميشن CSS إضافية
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+                20%, 40%, 60%, 80% { transform: translateX(10px); }
+            }
+            
+            @keyframes bounce {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-20px); }
+            }
+            
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+            
+            /* تحسينات لللمس على الأجهزة المحمولة */
+            @media (hover: none) {
+                .btn:active, .nav-btn:active, .logout-btn:active, .watch-all-btn:active {
+                    transform: scale(0.95);
+                    transition: transform 0.1s;
+                }
+                
+                .dashboard-card:active, .student-item:active, .video-card:active, .feature-box:active {
+                    transform: scale(0.98);
+                    transition: transform 0.1s;
+                }
+                
+                .form-input:focus, .captcha-input:focus {
+                    transform: none;
+                }
+            }
+            
+            /* تحسينات للأداء */
+            .dashboard-card, .student-item, .grade-box, .subject-card, .gallery-item, .video-card, .feature-box {
+                will-change: transform;
+            }
+            
+            /* تحسينات للتحميل */
+            .container, .dashboard-container, .page-container, .gallery-container, .videos-container {
+                will-change: opacity, transform;
+            }
+            
+            /* إصلاح التمرير على iOS */
+            .touch-scroll {
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            /* تحسينات تشغيل الفيديو */
+            .video-player-video {
+                max-width: 100%;
+                height: auto;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // تأثيرات عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease-in';
+
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // تحسينات عند تغيير اتجاه الشاشة
+        window.addEventListener('orientationchange', function() {
+            setTimeout(() => {
+                resizeCanvas();
+
+                // إعادة حساب columns بعد تغيير الاتجاه
+                columns = canvas.width / fontSize;
+                drops.length = 0;
+                for (let i = 0; i < columns; i++) {
+                    drops[i] = Math.floor(Math.random() * canvas.height / fontSize) * fontSize;
+                }
+            }, 300);
+        });
+    </script>
+
+<!-- ===== تحسين تشغيل الصوت (إضافة فقط بدون تعديل الكود الأصلي) ===== -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const video = document.getElementById('videoPlayerVideo');
+    if (!video) return;
+
+    function enableSound() {
+        video.muted = false;
+        video.volume = 1.0;
+        document.removeEventListener('click', enableSound);
+        document.removeEventListener('touchstart', enableSound);
+    }
+
+    video.addEventListener('play', function () {
+        video.muted = false;
+        video.volume = 1.0;
+    });
+
+    document.addEventListener('click', enableSound);
+    document.addEventListener('touchstart', enableSound);
+});
+</script>
+<!-- ===== نهاية التحسين ===== -->
+
+
+<!-- ===== إصلاح اختفاء الفيديو + الحفاظ على السلاسة ===== -->
+<style>
+.video-player-video {
+    max-width: 100%;
+    max-height: 80vh;
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #000;
+    object-fit: contain;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+}
+
+/* إيقاف التأثيرات الثقيلة فقط (بدون إخفاء العناصر) */
+.video-player.active .flower,
+.video-player.active .video-flower {
+    animation-play-state: paused !important;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const video = document.getElementById('videoPlayerVideo');
+    if (!video) return;
+
+    // صوت
+    function enableSound() {
+        video.muted = false;
+        video.volume = 1.0;
+        document.removeEventListener('click', enableSound);
+        document.removeEventListener('touchstart', enableSound);
+    }
+
+    video.addEventListener('play', function () {
+        video.muted = false;
+        video.volume = 1.0;
+        video.style.visibility = 'visible';
+    });
+
+    document.addEventListener('click', enableSound);
+    document.addEventListener('touchstart', enableSound);
+});
+</script>
+<!-- ===== نهاية الإصلاح ===== -->
+
+</body>
+
+</html>
